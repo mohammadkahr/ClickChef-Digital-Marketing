@@ -1,0 +1,581 @@
+/* ======================= General Styles & Font ======================= */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    text-align: right;
+    background-color: #f8f9fa;
+    line-height: 1.8;
+}
+
+/* ======================= Color & Theme Variables ======================= */
+:root {
+    --primary-color: #2ECC71;
+    --accent-color: #F1C40F;
+    --text-color: #34495E;
+    --shadow-sm: 0 2px 15px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 25px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 35px rgba(0,0,0,0.12);
+    --border-radius: 16px;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ======================= Custom Button Styles ======================= */
+.btn-accent {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--text-color);
+    font-weight: 600;
+    transition: var(--transition);
+    border-radius: 12px;
+    padding: 12px 32px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+}
+
+.btn-accent:hover {
+    background-color: #e1b30d;
+    border-color: #e1b30d;
+    color: var(--text-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(241, 196, 15, 0.4);
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+/* ======================= Navbar Styles ======================= */
+.navbar {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.navbar-brand {
+    color: var(--primary-color) !important;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.logo-img {
+    max-height: 38px;
+    width: auto;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover .logo-img {
+    transform: scale(1.05);
+}
+
+.navbar .nav-link {
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 8px;
+    transition: var(--transition);
+    margin: 0 4px;
+}
+
+.navbar .nav-link:hover {
+    color: var(--primary-color);
+    background-color: rgba(46, 204, 113, 0.08);
+}
+
+.navbar .nav-link.active {
+    color: var(--primary-color);
+    background-color: rgba(46, 204, 113, 0.12);
+    font-weight: 600;
+}
+
+/* ======================= Hero Section Styles ======================= */
+.hero-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding-top: 100px;
+    padding-bottom: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(46, 204, 113, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.hero-section h1 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 1.5rem;
+}
+
+.hero-section h2 {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.hero-section .lead {
+    font-size: 1.2rem;
+    line-height: 2;
+}
+
+/* ======================= Benefits Section Styles ======================= */
+.benefits-section .card {
+    transition: var(--transition);
+    border-radius: var(--border-radius);
+    border: none;
+    background: #ffffff;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    position: relative;
+}
+
+.benefits-section .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+.benefits-section .card:hover::before {
+    transform: scaleX(1);
+}
+
+.benefits-section .card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-lg);
+}
+
+.benefits-section .card-body {
+    padding: 2rem;
+}
+
+.benefits-section .card i {
+    transition: var(--transition);
+}
+
+.benefits-section .card:hover i {
+    transform: scale(1.1);
+    color: var(--primary-color);
+}
+
+/* ======================= Stats Section Styles ======================= */
+.stats-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    position: relative;
+}
+
+.stats-section h2 {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.stats-section h3 {
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.stats-section i {
+    transition: var(--transition);
+}
+
+.stats-section .col-md-4:hover i {
+    transform: scale(1.15) rotate(5deg);
+    color: var(--primary-color);
+}
+
+/* ======================= Testimonial Section Styles ======================= */
+.testimonial-section blockquote {
+    border-right: 4px solid var(--primary-color);
+    padding-right: 20px;
+}
+
+/* ======================= Auto-Fading Testimonial Styles ======================= */
+.testimonial-fader {
+    position: relative;
+    max-width: 800px; /* Controls the width for readability */
+    margin: 0 auto;
+    min-height: 200px; /* Prevents layout jump during transitions */
+}
+
+.testimonial-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    border-right: 4px solid var(--primary-color);
+    padding-right: 20px;
+}
+
+.testimonial-item.active {
+    opacity: 1;
+    position: relative; /* Brings the active item to the front */
+}
+
+/* ======================= About Section Styles ======================= */
+.about-section {
+    background: #ffffff;
+}
+
+.about-section h2 {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 1.5rem;
+}
+
+.about-section img {
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.about-section img:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ======================= Process Section Styles ======================= */
+.process-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.process-section h2 {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.step-icon-wrapper {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #27ae60 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(46, 204, 113, 0.3);
+}
+
+.process-step {
+    padding: 2rem 1.5rem;
+    border-radius: var(--border-radius);
+    background: #ffffff;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    height: 100%;
+}
+
+.process-step:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-8px);
+}
+
+.process-step:hover .step-icon-wrapper {
+    transform: scale(1.15) rotate(10deg);
+    box-shadow: 0 12px 35px rgba(46, 204, 113, 0.4);
+}
+
+.process-step h3 {
+    font-weight: 600;
+    margin-top: 1.5rem;
+}
+
+/* ======================= Key Features Section Styles ======================= */
+.features-section {
+    background: #ffffff;
+}
+
+.features-section h2 {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.feature-item {
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    background: #f8f9fa;
+    transition: var(--transition);
+    height: 100%;
+}
+
+.feature-item:hover {
+    background: #ffffff;
+    box-shadow: var(--shadow-md);
+    transform: translateX(-8px);
+}
+
+.feature-item .h2 {
+    margin-top: 5px;
+    transition: var(--transition);
+}
+
+.feature-item:hover .h2 {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.feature-item h3 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.feature-item p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+/* ======================= FAQ Section Styles ======================= */
+.faq-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.faq-section h2 {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.accordion-item {
+    border: none;
+    border-radius: var(--border-radius) !important;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.accordion-item:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.accordion-header button {
+    font-weight: 600;
+    color: var(--text-color);
+    border-radius: var(--border-radius) !important;
+    padding: 1.2rem 1.5rem;
+    font-size: 1.05rem;
+    background-color: #ffffff;
+    transition: var(--transition);
+}
+
+.accordion-header button:not(.collapsed) {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #27ae60 100%);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.accordion-body {
+    padding: 1.5rem;
+    line-height: 1.9;
+    font-size: 1rem;
+}
+
+.accordion-button:not(.collapsed)::after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+/* ======================= Footer Styles ======================= */
+.main-footer {
+    background: linear-gradient(135deg, var(--text-color) 0%, #2c3e50 100%) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-footer::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(46, 204, 113, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.main-footer h3 {
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.main-footer h5 {
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.3px;
+}
+
+.footer-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.75);
+    transition: var(--transition);
+    display: inline-block;
+    padding: 4px 0;
+}
+
+.footer-link:hover {
+    color: var(--accent-color);
+    transform: translateX(-5px);
+}
+
+.footer-link.fs-4 {
+    padding: 8px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.footer-link.fs-4:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: scale(1.15);
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ======================= Utility Classes ======================= */
+.shadow-sm {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.shadow {
+    box-shadow: var(--shadow-md) !important;
+}
+
+.rounded {
+    border-radius: var(--border-radius) !important;
+}
+
+/* ======================= Responsive Adjustments ======================= */
+@media (max-width: 768px) {
+    .hero-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-section h2 {
+        font-size: 1.3rem;
+    }
+    
+    .testimonial-fader {
+        min-height: 300px;
+        padding: 1.5rem;
+    }
+    
+    .step-icon-wrapper {
+        width: 75px;
+        height: 75px;
+        font-size: 2.3rem;
+    }
+}
+
+/* ======================= WhatsApp Widget Styles ======================= */
+.whatsapp-widget {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #25D366; /* WhatsApp Green */
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-widget:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+/* ======================= Hero Video Placeholder Styles ======================= */
+.video-placeholder {
+    max-width: 600px;
+    height: 340px;
+    /*background: var(--text-color) url('path/to/your/video-thumbnail.jpg') no-repeat center center;*/
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.video-placeholder::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.4);
+}
+.video-placeholder i, .video-placeholder span {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+.video-placeholder:hover i {
+    transform: scale(1.1);
+}
+.video-text {
+    color: white;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+
+/* ======================= Content Sections (Why-Website, etc.) ======================= */
+.content-section ul {
+    list-style: none;
+    padding-right: 0;
+}
+
+.content-section ul li {
+    padding-right: 25px;
+    position: relative;
+}
+
+.content-section ul li::before {
+    content: "\F26A"; /* Bootstrap Icons checkmark */
+    font-family: 'bootstrap-icons';
+    position: absolute;
+    right: 0;
+    top: 5px;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Reversing the row direction for the second content section */
+.flex-row-reverse .col-lg-6:first-child {
+    text-align: right;
+}
